@@ -1,0 +1,16 @@
+# Aktifkan mod_rewrite
+
+RewriteEngine On
+
+# Base directory (ubah kalau project tidak di root)
+
+RewriteBase /si-bepra.com/
+
+# Jika file atau folder ada, jangan diubah
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Hilangkan .php dari URL
+
+RewriteRule ^(.+)$ $1.php [L,QSA]
