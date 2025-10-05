@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../include/header.php';
 require_once BASE_PATH . 'helpers/auth.php';
 
-if (!isLoggedIn() || !hasRole('admin')) {
+if (!isLoggedIn() || !hasRole('kalab')) {
   header("Location: " . ROOT_URL . "auth/login");
   exit;
 }
@@ -53,8 +53,8 @@ if (!isLoggedIn() || !hasRole('admin')) {
         <label class="text-sm">Role</label>
         <select id="role" class="w-full border rounded px-3 py-2" required>
           <option value="mahasiswa">Mahasiswa</option>
-          <option value="dosen">Dosen</option>
-          <option value="admin">Admin</option>
+          <option value="laboran">Laboran</option>
+          <option value="kalab">Kepala Laboratorium</option>
         </select>
       </div>
       <div class="flex justify-end gap-2">
@@ -67,7 +67,7 @@ if (!isLoggedIn() || !hasRole('admin')) {
 
 <script>
 async function loadUsers() {
-  const res = await fetch("<?= ROOT_URL ?>admin/users_list_logic");
+  const res = await fetch("<?= ROOT_URL ?>kalab/users_list_logic");
   const data = await res.json();
   const tbody = document.getElementById("userTable");
   tbody.innerHTML = "";
@@ -108,7 +108,7 @@ document.getElementById("userForm").onsubmit = async (e) => {
     role: document.getElementById("role").value
   };
   const endpoint = id ? "users_edit_logic" : "users_add_logic";
-  const res = await fetch(`<?= ROOT_URL ?>admin/${endpoint}`, {
+  const res = await fetch(`<?= ROOT_URL ?>kalab/${endpoint}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
@@ -122,7 +122,7 @@ document.getElementById("userForm").onsubmit = async (e) => {
 };
 
 async function editUser(id) {
-  const res = await fetch("<?= ROOT_URL ?>admin/users_list_logic");
+  const res = await fetch("<?= ROOT_URL ?>kalab/users_list_logic");
   const data = await res.json();
   const user = data.data.find(u => u.id == id);
   document.getElementById("userId").value = user.id;
@@ -135,7 +135,7 @@ async function editUser(id) {
 
 async function deleteUser(id) {
   if (!confirm("Yakin ingin menghapus user ini?")) return;
-  const res = await fetch("<?= ROOT_URL ?>admin/users_delete_logic", {
+  const res = await fetch("<?= ROOT_URL ?>kalab/users_delete_logic", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id })

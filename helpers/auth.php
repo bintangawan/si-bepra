@@ -18,7 +18,7 @@ function currentUser(): ?array
 }
 
 /**
- * Mengecek role user (admin, dosen, mahasiswa)
+ * Mengecek role user (kalab, laboran, mahasiswa)
  */
 function hasRole(string $role): bool
 {

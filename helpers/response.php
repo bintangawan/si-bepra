@@ -7,12 +7,14 @@
  */
 function jsonResponse($data = [], int $status = 200, string $message = "OK")
 {
-    header("Content-Type: application/json");
+    header("Content-Type: application/json; charset=UTF-8");
     http_response_code($status);
     echo json_encode([
-        "status" => $status,
+        "success" => $status >= 200 && $status < 300,
+        "status"  => $status,
         "message" => $message,
-        "data" => $data
+        "data"    => $data
     ]);
     exit;
 }
+

@@ -87,10 +87,10 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   if (data.status === 200) {
     // Arahkan sesuai role
     const role = data.data.role;
-    if (role === "admin") {
-      window.location.href = "<?= ROOT_URL ?>admin";
-    } else if (role === "dosen") {
-      window.location.href = "<?= ROOT_URL ?>dosen";
+    if (role === "kalab") {
+      window.location.href = "<?= ROOT_URL ?>kalab";
+    } else if (role === "laboran") {
+      window.location.href = "<?= ROOT_URL ?>laboran";
     } else {
       window.location.href = "<?= ROOT_URL ?>mahasiswa";
     }
